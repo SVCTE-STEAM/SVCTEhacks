@@ -397,6 +397,16 @@ body { margin: 0; text-wrap: pretty; }
   color: color-mix(in srgb, var(--color-text) 70%, transparent); }
 .tb-tab:hover { color: var(--color-text); }
 .tb-tab[aria-selected="true"] { color: var(--color-bg); background: var(--color-accent); }
+/* gentle glimmer on the tab you're not on, to invite a click */
+.tb-tab { position: relative; overflow: hidden; }
+.tb-tab[aria-selected="false"]::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
+  background: linear-gradient(115deg, transparent, color-mix(in srgb, var(--color-accent) 35%, transparent), transparent);
+  animation: nav-cta-glimmer 3.6s ease-in-out infinite; pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-tab[aria-selected="false"]::after { animation: none; display: none; }
+}
 .tab-panel[hidden] { display: none; }
 .video-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 220px; background: var(--color-neutral-900); }
 .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
