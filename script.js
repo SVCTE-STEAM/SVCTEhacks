@@ -26,17 +26,40 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  document.querySelectorAll('[role="tablist"]').forEach(function (tabList) {
-    const tabs = [...tabList.querySelectorAll('.tb-tab')];
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) {
-          const selected = t === tab;
-          t.setAttribute('aria-selected', String(selected));
-          t.tabIndex = selected ? 0 : -1;
-          document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
-        });
-      });
+  // Deep links: #mentor opens the Mentor/Judge tab, #video the Video invite tab, etc.
+  const tabHashes = {
+    mentor: 'tab-mentor-btn', judge: 'tab-mentor-btn', 'mentor-judge': 'tab-mentor-btn',
+    teacher: 'tab-interest-btn', counselor: 'tab-interest-btn',
+    video: 'tab-video-btn'
+  };
+  const tabHashFor = { 'tab-mentor-btn': 'mentor', 'tab-interest-btn': 'teacher', 'tab-video-btn': 'video' };
+
+  function activateTab(tab) {
+    const tabList = tab.closest('[role="tablist"]');
+    [...tabList.querySelectorAll('.tb-tab')].forEach(function (t) {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+    });
+  }
+
+  document.querySelectorAll('[role="tablist"] .tb-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      activateTab(tab);
+      const hash = tabHashFor[tab.id];
+      if (hash && history.replaceState) history.replaceState(null, '', '#' + hash);
     });
   });
+
+  function openTabFromHash() {
+    const id = tabHashes[location.hash.slice(1).toLowerCase()];
+    const tab = id && document.getElementById(id);
+    if (!tab) return;
+    activateTab(tab);
+    const section = tab.closest('section');
+    if (section) section.scrollIntoView();
+  }
+  openTabFromHash();
+  window.addEventListener('hashchange', openTabFromHash);
 });
