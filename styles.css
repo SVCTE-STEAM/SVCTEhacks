@@ -199,6 +199,9 @@ textarea.input { min-height: 90px; resize: vertical; }
   box-shadow: none;
 }
 .legend-hint { font-size: 0.8em; opacity: 0.7; }
+.shift-note { margin: 0 0 var(--half); padding: var(--half) var(--leading); font-size: 19.5px; line-height: var(--leading);
+  border-left: 3px solid var(--color-accent); background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.shift-note strong { font-weight: 700; color: var(--color-accent); }
 .form-error { margin: 0; font-size: 18px; color: #b3261e; }
 .seg {
   display: inline-flex; overflow: hidden;
